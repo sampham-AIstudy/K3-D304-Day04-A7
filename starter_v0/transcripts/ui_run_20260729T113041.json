@@ -1,0 +1,17 @@
+{
+  "session_id": "ui_run_20260729T113041",
+  "artifact_version": "v3+pb0b9822f25f0+t5d657afacdc7",
+  "prompt_hash": "b0b9822f25f0da9fc79f47595afde87a8bc959b8576d0dcc53e6746e16baf918",
+  "tools_hash": "5d657afacdc70f416d584b1833fd43a1799bc4f31f2dc88af04a9f43677d0f14",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": "Chào bạn! Tôi là trợ lý nghiên cứu thông minh của bạn. Tôi có thể giúp bạn tìm kiếm thông tin, tra cứu tin tức, xem giá cổ phiếu hoặc phân tích các bài đăng trên mạng xã hội. \n\nTôi có thể hỗ trợ gì cho bạn hôm nay?",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "updated_at": "2026-07-29T11:30:41"
+}

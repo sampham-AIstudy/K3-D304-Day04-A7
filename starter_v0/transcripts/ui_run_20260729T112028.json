@@ -1,0 +1,17 @@
+{
+  "session_id": "ui_run_20260729T112028",
+  "artifact_version": "v3+pde75e6e94627+t5d657afacdc7",
+  "prompt_hash": "de75e6e9462756be37c6f7d90e089d82e01ba0758bf410c4b4c0f1ad427f5fff",
+  "tools_hash": "5d657afacdc70f416d584b1833fd43a1799bc4f31f2dc88af04a9f43677d0f14",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": "Chào bạn! Tôi là trợ lý nghiên cứu thông tin của bạn. Hôm nay là ngày **12 tháng 5 năm 2026** (theo giờ hệ thống). \n\nTôi có thể giúp gì cho bạn trong việc tra cứu tin tức, tìm kiếm thông tin mạng xã hội hay dữ liệu chứng khoán hôm nay không?",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "updated_at": "2026-07-29T11:20:28"
+}

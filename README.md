@@ -314,3 +314,8 @@ Kênh nộp, quy tắc đặt tên và deadline cuối theo thông báo của gi
    - **v3 + Report B — 12:15–12:35:** áp dụng feedback, chạy v3 và hoàn thiện report bằng evidence.
    - **Final gate — 12:35–12:40:** kiểm tra và chuẩn bị nộp `starter_v0/`.
 7. **Kahoot Recap — 12:40–13:00.**
+
+
+## run app
+.venv\Scripts\activate
+streamlit run "c:\Users\Admin\Python Advanced\VinAI Lab\K3-D304-Day04-A7\starter_v0\app.py"

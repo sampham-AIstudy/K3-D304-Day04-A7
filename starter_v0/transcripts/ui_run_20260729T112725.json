@@ -1,0 +1,80 @@
+{
+  "session_id": "ui_run_20260729T112725",
+  "artifact_version": "v3+pde75e6e94627+t5d657afacdc7",
+  "prompt_hash": "de75e6e9462756be37c6f7d90e089d82e01ba0758bf410c4b4c0f1ad427f5fff",
+  "tools_hash": "5d657afacdc70f416d584b1833fd43a1799bc4f31f2dc88af04a9f43677d0f14",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": null,
+      "tool_calls": [
+        {
+          "name": "lookup",
+          "args": {
+            "query": "Freddy Fazbear con gì nhân vật game"
+          }
+        }
+      ],
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Freddy Fazbear con gì nhân vật game"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Freddy Fazbear con gì nhân vật game",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Freddy Fazbear | Triple A Fazbear Wiki | Fandom",
+                "url": "https://triple-a-fazbear.fandom.com/wiki/Freddy_Fazbear",
+                "source": "triple-a-fazbear.fandom.com",
+                "summary": "Title: Freddy Fazbear | Triple A Fazbear Wiki | Fandom\n- 4.1.1 Five Nights at Freddy's 1. # Freddy Fazbear. |  | — Freddy Fazbear after he kills you in FNaF AR. A prototype model of Freddy also makes a brief appearance in *Five Nights at Freddy's: Secret of the Mimic*. - 4.1.1 Five Nights at Freddy's 1. **What are the distinctive features of Freddy Fazbear's appearance?**. Freddy Fazbear, a character from the Five Nights at Freddy's AR game, is a brown animatronic bear with lighter brown accents. **In which games does Freddy Fazbear appear as a playable character?**. **What is the personality of Freddy Fazbear in the Five Nights at Freddy's series?**. **Does Freddy Fazbear have a tail in any of his appearances?**. In all his appearances, Freddy Fazbear, the iconic brown animatronic bear from the Five Nights at Freddy's series, lacks a tail. Freddy Fazbear is a brown animatronic bear with lighter brown accents on different parts of his body, such as his stomach, snout, inside of his ears, and the bottoms of his feet. Freddy appears as a significantly more cartoony version of himself, with a wide grin, no visible endoskeleton and dark rings around his eyes to mimic the look of the suits in the base game. While Freddy himself does not appear in the game, a prototype version of the character makes a brief appearance. He also makes an appearance in The Freddy Fazbear Virtual Experience. Freddy appears in three sections of the game. #### Five Nights at Freddy's 1. In the Five Nights at Freddy's \"Five Nights at Freddy's 1 (Challenge)\") section, Freddy appears at the second night, making his way to the player's office along with Bonnie, Chica, and Foxy, just like the original game. Freddy Fazbear is the first animatronic to attack the player, and one of the most common to encounter throughout the game. Freddy Fazbear is the first playable character in the game. | FNaF 1 | **Freddy Fazbear** • Bonnie • Chica • Foxy • Endo-01 • Phone Guy • Golden Freddy |. | Playable Characters | **Freddy Fazbear** • Bonnie • Chica • Foxy • Golden Freddy • Marionette |.",
+                "score": 0.7574541
+              },
+              {
+                "title": "Slenderman VS Freddy The Fazbear - Play Slenderman VS Freddy The Fazbear On Fnaf Game Online - Five Nights At Freddy's",
+                "url": "https://fnafgo.com/slenderman-vs-freddy-the-fazbear",
+                "source": "fnafgo.com",
+                "summary": "Title: Slenderman VS Freddy The Fazbear - Play Slenderman VS Freddy The Fazbear On Fnaf Game Online - Five Nights At Freddy's\nFnaf Game Online - Five Nights at Freddy's. # Slenderman VS Freddy The Fazbear. * Slenderman VS Freddy The Fazbear. *Prepare for a bone-chilling crossover of horror icons in \"Slenderman vs. Freddy The Fazbear.\" This game pits two iconic figures from the horror genre against each other in a battle for supremacy, blending the eerie worlds of Slenderman and Freddy Fazbear. Freddy The Fazbear\" combines the eerie realms of two well-known horror franchises. Slenderman, known for his ominous presence and mysterious nature, faces off against Freddy Fazbear, the animatronic figure from the \"Five Nights at Freddy's\" series. *Iconic Characters:* Step into the shoes of either Slenderman or Freddy Fazbear, each with their distinct abilities and characteristics. Navigate through locations that seamlessly blend the eerie worlds of Slenderman and Freddy Fazbear. *Survival Challenges:* As Slenderman or Freddy, you'll face a range of challenges designed to test your skills, strategy, and survival instincts. 1. **Choose Your Side:** Begin by selecting whether you'll play Slenderman or Freddy The Fazbear, determining your role in the nightmarish battle. Freddy The Fazbear** promises a thrilling and suspenseful crossover of horror icons, combining the chilling worlds of Slenderman and Freddy Fazbear. ## Discuss: Slenderman VS Freddy The Fazbear. FNAF Game - Five Nights at Freddy's. FNAF Game - Five Nights at Freddy'sFive Nights at Freddy's Multiplayer. Five Nights at Freddy's MultiplayerFive Nights At Freddy’s 3. Five Nights At Freddy’s 3FNAF 8 Unblocked. FNAF 8 UnblockedFive Nights At Freddy's 10. Five Nights At Freddy's 10FIVE NIGHTS AT CHRISTMAS. FNAF : Springtrap’s RampageFNF: Glamrock Freddy & Gregory Sings Squid Games (FNAF)\"). FNF: Glamrock Freddy & Gregory Sings Squid Games (FNAF)\")FNAF Security Breach Ruin. FNAF UnblockedFive Nights at the Circus. Ultimate Custom NightFNF Vs. Freddy Beatbox. FNF Vs. Freddy BeatboxBest games. FNAF 9: Security BreachFNAF 10 | Five Nights at Freddy's 10. FNAF 10 | Five Nights at Freddy's 10Humans Playground. FNF Music 3D: The Rhythm Game for FNAF FansSlenderman vs Freddy The Fazbear. Slenderman vs Freddy The FazbearFive Nights at Spongebob’s. Five Nights at Baldi'sFNAF 2 - Five Nights at Freddy's 2. FNAF 2 - Five Nights at Freddy's 2FNAF: Night At Foxy's. FNAF: Night At Foxy'sFNF 2 Player.",
+                "score": 0.71040785
+              },
+              {
+                "title": "Đã hoàn thành mô hình Freddy Fazbear cổ điển png | Klipartz",
+                "url": "https://www.klipartz.com/vi/sticker-png-bojak",
+                "source": "klipartz.com",
+                "summary": "Title: Đã hoàn thành mô hình Freddy Fazbear cổ điển png | Klipartz\n# Đã hoàn thành mô hình Freddy Fazbear cổ điển png. Freddy fazbear đầu 4k png. Logo của Five Nights at Freddy s Fazbear s Fright png. FNAF Freddy Fazbear Pizza thiết kế logo áo sơ mi, logo địa điểm pizza Freddy Fazbear png. Thiết kế áo sơ mi của Five Nights at Freddy's Freddy, minh họa gấu nâu và đen png. Thiết kế áo sơ mi Five Nights at Freddy's Foxy, nhân vật Five Nights at Freddy's png. xe ô tô hoạt hình xe mô hình xe cổ điển, Chơi png. Freddy cổ điển khô héo png. Gói biểu tượng Xtract chưa hoàn thành, bị cấm png. Thiết kế áo sơ mi Five Nights at Freddy's Foxy, Friday Night at Freddy's character png. Freddy khô héo toàn thân png. Nhân vật Super Sonic cổ điển, màu xanh lam png. giấy rỗng cổ điển png. FNaF Funko Freddy Plush png. ![[FNaF SFM] Chào mừng bạn đến với Freddy Fazbear's Pizza png](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVQYV2NgYAAAAAMAAWgmWQ0AAAAASUVORK5CYII= \"[FNaF SFM] Chào mừng bạn đến với Freddy Fazbear's Pizza png\"). Five Nights at Freddy's, Nightmare Freddy, bản vẽ 2D của một nhân vật trong Friday Nights with Freddy's png. Thiết kế áo sơ mi Five Nights at Freddy's Chica png. Logo của Five Nights At Freddy's png. Đồ chơi Freddy V2 khô héo png. FNaF Sanshee Golden Freddy Plush png. TV cổ điển, TV CRT xám png. FNaF Tài nguyên Animatronic héo, Freddy hình minh họa gấu png. đã hoàn thành Ishida Uryu vexel, minh họa nhân vật Bleach png. Freddy Render khô héo png. TV CRT nâu cổ điển png. FNAF Golden Freddy Plush png. Khung nền cổ điển, Nghệ thuật đại chúng, Cổ điển, Mẫu, Microsoft Word, Tài liệu, BIÊN GIỚI VÀ KHUNG HÌNH, Trang png. Biểu tượng trò chơi cổ điển, Pacman 3 png. Thiết kế áo sơ mi Freddy vàng FNAF, minh họa đầu gấu nâu png. Funko FNaF Freddy Plush png. Five Nights at Freddy's, Nightmare Bonnie, Five Nights at Freddy's Bonnie minh họa png. Thiết kế áo sơ mi Five Nights at Freddy's Bonnie, hình con chó màu tím png. Thêm Sprites Sonic cổ điển png. guitar cổ điển nâu png.",
+                "score": 0.5663309
+              },
+              {
+                "title": "Was Freddy Fazbear in The Epstein | TikTok",
+                "url": "https://www.tiktok.com/discover/was-freddy-fazbear-in-the-epstein",
+                "source": "tiktok.com",
+                "summary": "Title: Was Freddy Fazbear in The Epstein | TikTok\n# Was Freddy Fazbear in The Epstein. Explore the surprising connection between Freddy Fazbear and Epstein's files. Freddy Fazbear Epstein connection, FNAF theories and secrets, Five Nights at Freddy's analysis. ## Explore the surprising connection between Freddy Fazbear and Epstein's files. Freddy Fazbear Epstein connection, FNAF theories and secrets, Five Nights at Freddy's analysis. FREDDY FAZBEAR IS IN THE FILES‼️😨 | #fivenightsatfreddys #fnaf #nightmare #epstein #foryoupage Freddy Fazbear's Terrifying Files Revealed!. Discover the chilling secrets behind Freddy Fazbear and his world. Freddy Fazbear lore, Five Nights at Freddy's secrets, FNAF theories, Freddy Fazbear files, horror game analysis, FNAF characters explained, chilling video game tales, Five Nights at Freddy's storyline, gaming mystery investigation. EPSTEIN AND FREDDY FAZBEAR #shorts #rblx #relatable #robloxrants Epstein y Freddy Fazbear: Conexión en Roblox. Descubre la sorprendente relación entre Epstein y Freddy Fazbear en Roblox. Epstein y Freddy Fazbear en Roblox, conexión entre personajes de Roblox, análisis de Epstein en juegos, Freddy Fazbear controversias, cultura de Roblox, momentos memorables en Roblox, discusión sobre Epstein en videojuegos, personajes controversiales en Roblox, comunidad de Roblox, entretenimiento en Roblox. #CapCut #fnaf #dailymail #jefferyepstein #fyp The internet was sent into meltdown last night after a series of clearly impossible images appeared to show horror-game icon Freddy Fazbear alongside fellow animatronics Bonnie, Chica, and Foxy — all allegedly pictured with disgraced financier Jeffrey Epstein. Freddy Fazbear's Surreal Encounter with Jeffrey Epstein. Discover the bizarre images featuring Freddy Fazbear and Jeffrey Epstein that sparked outrage on social media. Freddy Fazbear and Jeffrey Epstein, surreal Freddy Fazbear images, animatronics and Epstein crossover, Five Nights at Freddy's memes, bizarre internet trends, cursed edits featuring Epstein, horror game character encounters, Freddy Fazbear social media reactions, fictional characters and real events, digital parody of Freddy Fazbear. #fnaf #fivenightsatfreddys #epstein #fyp Freddy Fazbear y su conexión con Epstein. Explora las inquietantes teorías sobre Freddy Fazbear y su vinculación con Epstein. Freddy Fazbear teorías conspirativas, Epstein Island memes, Five Nights at Freddy's misterios, encuentros ficticios con Epstein, personajes de videojuegos y controversias, análisis de memes de FNAF, implicaciones culturales de FNAF, cultura de memes y personajes, teorías sobre Epstein y la cultura pop, Freddy Fazbear y su impacto en los memes. ### Related to Was Freddy Fazbear in The Epstein.",
+                "score": 0.48294178
+              },
+              {
+                "title": "Freddy Fazbear Wallpapers - Top Free Freddy Fazbear Backgrounds - WallpaperAccess",
+                "url": "https://wallpaperaccess.com/freddy-fazbear",
+                "source": "wallpaperaccess.com",
+                "summary": "Home\n\nPopular wallpapers  ▾\n\n4K iPhone PUBG 4K Joker 4K Ultra HD HD Phone 4K iPad 4K HD 4K Marvel Anime BTS\n\nAbout Us FAQ Contact Terms of Service Privacy Policy\n\nInstagram Badge Twitter Badge\n\nCategories  ▾\n\n🌀 Abstract 🌻 Aesthetic 🐶 Animals 💥 Anime 🎨 Art 🤩 Bollywood 🚗 Cars 👥 Celebrities 🌆 City 🌈 Colors 🗯️ Comics 📱 Devices 🧚 Fantasy 🌹 Flowers\n\n🎮 Games 🎃 Holidays 🧟 Horror ❤️ Love 🎞️ Movies 🎤 Music 🌳 Nature ➕ Other ↔️ Resolutions 🚀 Space 🏀 Sport 📜 Textures ✈️ Travel 📺 TV Shows [...] 3840x2160 Funny Five Nights at Freddy's .wallpaper.dog\">\n\nGet Wallpaper\n\n## Related Wallpapers\n\n54 Wallpapers\n\nPoppy Playtime\n\n32 Wallpapers\n\nChica FNAF\n\n49 Wallpapers\n\nSpringtrap\n\n37 Wallpapers\n\nAnimatronics\n\n61 Wallpapers\n\nGlamrock Freddy\n\n51 Wallpapers\n\nFNAF\n\n37 Wallpapers\n\nCircus Baby\n\n58 Wallpapers\n\nCreepy Aesthetic\n\n50 Wallpapers\n\nHorror Game\n\n## How to change your wallpaper\n\nTo learn how to change your wallpaper for different type of devices, please read about it on our FAQ page. [...] 1124x1687 Five Nights at Freddy's, Five Nights at Freddy's : Sister Location, Five Nights at Freddy's : Twisted One & Freddy Fazbear's Pizza Simulator\">\n\nGet Wallpaper\n\n2560x1440 Five Nights at Freddys Wallpaper Fresh Five Nights at Freddys Video Games Animals Stuffed Animals Freddy Fazbear Wallpaper HD This Week of The Hudson\n\n2560x1440 Five Nights at Freddys Wallpaper Fresh Five Nights at Freddys Video Games Animals Stuffed Animals Freddy Fazbear Wallpaper HD This Week of The Hudson\">",
+                "score": 0.25242135
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "assistant_text": "Đây là hình ảnh của **Freddy Fazbear**, nhân vật chính đồng thời là linh vật (mascot) nổi tiếng trong loạt trò chơi điện tử kinh dị sinh tồn đình đám **Five Nights at Freddy's (FNaF)**. \n\nVề mặt tạo hình, Freddy Fazbear là một con **gấu máy (animatronic bear)** có màu nâu với các điểm nhấn màu nâu nhạt ở mõm, bụng, lòng bàn chân và bên trong tai. Trong cốt truyện của trò chơi, cậu ta là một robot hình thú phục vụ giải trí ban ngày tại tiệm bánh pizza Freddy Fazbear's Pizza, nhưng sẽ trở nên nguy hiểm và đi săn lùng người chơi vào ban đêm.",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "updated_at": "2026-07-29T11:27:25"
+}

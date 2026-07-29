@@ -1,0 +1,17 @@
+{
+  "session_id": "ui_run_20260729T111940",
+  "artifact_version": "v3+pde75e6e94627+t5d657afacdc7",
+  "prompt_hash": "de75e6e9462756be37c6f7d90e089d82e01ba0758bf410c4b4c0f1ad427f5fff",
+  "tools_hash": "5d657afacdc70f416d584b1833fd43a1799bc4f31f2dc88af04a9f43677d0f14",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": "Chào bạn, hiện tại tôi chưa thể trực tiếp đọc hay xem nội dung từ tệp PDF đính kèm của bạn do chưa có tính năng xử lý file trực tiếp. \n\nBạn có thể sao chép (copy) và dán nội dung văn bản chính trong file, hoặc mô tả vắn tắt yêu cầu/bài toán về sản phẩm AI trong đó để tôi có thể hỗ trợ bạn phân tích, nghiên cứu hoặc tìm kiếm thông tin liên quan nhé!",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "updated_at": "2026-07-29T11:19:40"
+}

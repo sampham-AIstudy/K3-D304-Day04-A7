@@ -1,0 +1,17 @@
+{
+  "session_id": "ui_run_20260729T112649",
+  "artifact_version": "v3+pde75e6e94627+t5d657afacdc7",
+  "prompt_hash": "de75e6e9462756be37c6f7d90e089d82e01ba0758bf410c4b4c0f1ad427f5fff",
+  "tools_hash": "5d657afacdc70f416d584b1833fd43a1799bc4f31f2dc88af04a9f43677d0f14",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "rounds": [
+    {
+      "round": 1,
+      "assistant_text": "Chào bạn, tôi đã đọc được nội dung của tệp `Intern-AIEngineer.pdf`. \n\nDưới đây là tóm tắt ngắn gọn về thông tin trong CV:\n- **Họ tên:** Phạm Văn Sâm (AI Engineer)\n- **Học vấn:** Sinh viên năm 3 ngành Trí tuệ Nhân tạo & Khoa học Dữ liệu tại Đại học Sư phạm Kỹ thuật Hưng Yên (UTEHY), GPA: 2.7/4.0.\n- **Kinh nghiệm:** Thực tập sinh chương trình *Practical AI Talent Program* tại VinUniversity (AI in Action, từ 2026 đến nay).\n- **Các dự án nổi bật:** \n  - Titanic Survival Prediction Web Application (Tháng 5/2026)\n  - Wine Quality Prediction Model (Tháng 1/2026)\n  - Nike-inspired E-Commerce Website (Tháng 5/2025)\n  - Employee Management System (Tháng 4/2024)\n- **Kỹ năng kỹ thuật:** Python, SQL, C#, JavaScript, Machine Learning (KNN, SVM, Random Forest, EDA, SMOTE, GridSearchCV), LLM APIs (Google, OpenAI, Groq, Mistral), FastAPI, Node.js, MySQL, v.v.\n\nBạn có cần hỗ trợ gì thêm với nội dung của tệp này không (ví dụ: tối ưu CV, viết thư xin việc, hay nhận xét về hồ sơ)?",
+      "tool_calls": [],
+      "tool_results": []
+    }
+  ],
+  "updated_at": "2026-07-29T11:26:49"
+}
