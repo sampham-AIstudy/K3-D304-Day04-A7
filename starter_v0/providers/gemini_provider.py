@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import time
 from typing import Any
 
 from providers.base import ModelResponse, ToolCall
@@ -66,6 +68,27 @@ def _function_call_args(call: Any) -> dict[str, Any]:
     return {}
 
 
+def _request_interval_for(model: str) -> float:
+    intervals = {
+        "gemini-2.0-flash": 4.0,       # 15 RPM (4s interval)
+        "gemini-3.1-flash-lite": 4.0,  # 15 RPM
+        "gemini-2.5-flash-lite": 6.0,  # 10 RPM
+        "gemini-2.5-flash": 12.0,      # 5 RPM
+        "gemini-3-flash": 12.0,        # 5 RPM
+        "gemini-3.5-flash": 12.0,      # 5 RPM
+    }
+    return intervals.get(model, 4.0)
+
+
+def _retry_delay_from_error(exc: Exception) -> float | None:
+    message = str(exc)
+    for pattern in (r"retryDelay['\"]?: ['\"]?(\d+(?:\.\d+)?)s", r"Please retry in (\d+(?:\.\d+)?)s"):
+        match = re.search(pattern, message)
+        if match:
+            return float(match.group(1)) + 1.0
+    return None
+
+
 class GeminiProvider:
     """Google Gemini API provider with normalized tool_calls output."""
 
@@ -73,10 +96,11 @@ class GeminiProvider:
         self,
         *,
         api_key_env: str = "GEMINI_API_KEY",
-        default_model: str = "gemini-3.5-flash",
+        default_model: str = "gemini-3.1-flash-lite",
     ) -> None:
         self.api_key_env = api_key_env
         self.default_model = default_model
+        self._last_call_time = 0.0
 
     def complete(
         self,
@@ -106,11 +130,35 @@ class GeminiProvider:
             config_kwargs["tools"] = [types.Tool(function_declarations=declarations)]
 
         client = genai.Client(api_key=api_key)
-        resp = client.models.generate_content(
-            model=model or self.default_model,
-            contents=contents,
-            config=types.GenerateContentConfig(**config_kwargs),
-        )
+        selected_model = model or self.default_model
+
+        elapsed = time.time() - self._last_call_time
+        request_interval = _request_interval_for(selected_model)
+        if elapsed < request_interval:
+            time.sleep(request_interval - elapsed)
+        self._last_call_time = time.time()
+
+        max_retries = 5
+        resp = None
+        for attempt in range(max_retries):
+            try:
+                resp = client.models.generate_content(
+                    model=selected_model,
+                    contents=contents,
+                    config=types.GenerateContentConfig(**config_kwargs),
+                )
+                break
+            except Exception as exc:
+                if ("429" not in str(exc) and "RESOURCE_EXHAUSTED" not in str(exc)) or attempt == max_retries - 1:
+                    raise
+
+                wait_time = _retry_delay_from_error(exc) or 6.0 * (attempt + 1)
+                print(
+                    f"\n[Gemini Provider] Rate limit 429 for {selected_model}. "
+                    f"Waiting {wait_time:.1f}s before retry (attempt {attempt + 1}/{max_retries})...",
+                    flush=True,
+                )
+                time.sleep(wait_time)
 
         text_parts: list[str] = []
         calls: list[ToolCall] = []

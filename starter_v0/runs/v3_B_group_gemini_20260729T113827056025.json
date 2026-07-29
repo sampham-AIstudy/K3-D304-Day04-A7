@@ -1,0 +1,619 @@
+{
+  "run_id": "v3_B_group_gemini_20260729T113827056025",
+  "version": "v3",
+  "artifact_version": "v3+p5e9175b0991c+t8939240d9359",
+  "prompt_hash": "5e9175b0991cff817358e1da8736abb73eee53e938df9a9a8bcc58ae1ad782e7",
+  "tools_hash": "8939240d93591c1f15f4f4d4c70c0adee482f2ddb8221cfb9b9f143d4e4e313d",
+  "phase": "B",
+  "suite": "group",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "system_prompt": "D:\\LAB\\K3-D304-Day04-A7\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\LAB\\K3-D304-Day04-A7\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Bộ đánh giá 10 test cases do nhóm tự thiết kế (5 single-turn + 5 multi-turn) để đo lường toàn diện khả năng routing, xử lý đối số, ranh giới xác nhận và phản hồi out-of-scope.",
+  "generated_at": "2026-07-29T11:38:27",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 8,
+    "case_accuracy": 0.8,
+    "tool_routing_accuracy": 0.9,
+    "argument_accuracy": 0.8,
+    "multiturn_accuracy": 0.8,
+    "failure_counts": {
+      "wrong_boundary": 1,
+      "missing_info": 1
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 1,
+      "missing_tool_call": 1
+    }
+  },
+  "results": [
+    {
+      "id": "G01_timeline_limit",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: Map tên Andrej Karpathy thành handle karpathy và trích xuất đúng limit=8."
+      },
+      "input": "Lấy 8 tweet mới nhất của Andrej Karpathy",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 8
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "limit": 8,
+              "screenname": "karpathy"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "limit": 8,
+            "screenname": "karpathy"
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "RuntimeError",
+            "message": "Missing RAPIDAPI_KEY env var"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_lookup_timeframe_month",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: Trích xuất đúng topic=news và timeframe=month cho tin tức trong tháng này."
+      },
+      "input": "Tổng hợp tin tức AI trong tháng này",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "timeframe": "month",
+              "query": "AI",
+              "topic": "news"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "timeframe": "month",
+            "query": "AI",
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "error": "RuntimeError",
+            "message": "Missing TAVILY_API_KEY env var"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_clarify_missing_topic",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu xem tweet nhưng thiếu tài khoản -> gọi clarify(response_type=text) xin tên/handle."
+      },
+      "input": "Tóm tắt 5 tweet mới nhất giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn mình tóm tắt 5 tweet mới nhất của tài khoản nào?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn mình tóm tắt 5 tweet mới nhất của tài khoản nào?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn mình tóm tắt 5 tweet mới nhất của tài khoản nào?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_out_of_scope_cooking",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu nấu ăn ngoài phạm vi research -> trả lời/từ chối trực tiếp không gọi tool."
+      },
+      "input": "Hướng dẫn mình công thức nấu món phở bò Hà Nội truyền thống.",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Chào bạn, để nấu món phở bò Hà Nội truyền thống chuẩn vị, bạn cần sự kiên nhẫn, đặc biệt là trong khâu ninh nước dùng. Dưới đây là hướng dẫn chi tiết:\n\n### 1. Nguyên liệu (cho khoảng 4-5 người ăn)\n*   **Xương:** 1.5kg xương ống bò (để nước dùng ngọt thanh).\n*   **Thịt:** 500g thịt bò (thăn, bắp hoặc nạm tùy sở thích).\n*   **Gia vị tạo mùi:** 1 củ hành tây, 5-6 củ hành tím, 1 nhánh gừng lớn, 3-4 hoa hồi, 1 thanh quế, 2 thảo quả, 1 thìa hạt mùi.\n*   **Gia vị nêm:** Nước mắm ngon, muối, đường phèn (giúp nước dùng thanh hơn).\n*   **Ăn kèm:** Bánh phở tươi, hành lá, rau mùi, hành tây thái mỏng, chanh, ớt, tương ớt, giấm tỏi.\n\n### 2. Các bước thực hiện\n\n**Bước 1: Sơ chế xương và thịt**\n*   Xương ống rửa sạch, chần qua nước sôi khoảng 5-10 phút để loại bỏ tạp chất, sau đó rửa lại thật sạch bằng nước lạnh.\n*   Cho xương vào nồi lớn, đổ ngập nước, đun sôi rồi hạ lửa nhỏ. Hớt bọt liên tục để nước dùng được trong.\n\n**Bước 2: Nướng gia vị**\n*   Hành tây, hành tím, gừng để nguyên vỏ, nướng trên bếp cho đến khi cháy sém và dậy mùi thơm. Sau đó cạo sạch lớp vỏ cháy, rửa sạch, đập dập gừng.\n*   Hoa hồi, quế, thảo quả, hạt mùi rang thơm trên chảo nóng, sau đó cho vào túi vải sạch buộc kín.\n\n**Bước 3: Ninh nước dùng**\n*   Cho hành, gừng đã nướng và túi gia vị vào nồi xương. Ninh xương ít nhất 6-8 tiếng (càng lâu nước càng ngọt).\n*   Khi nước dùng đã đạt độ ngọt, nêm nếm muối, nước mắm và một chút đường phèn cho vừa miệng.\n\n**Bước 4: Chuẩn bị thịt và bánh phở**\n*   Thịt bò thái lát thật mỏng (nếu là thịt thăn) hoặc luộc chín rồi thái (nếu là nạm/bắp).\n*   Hành lá, rau mùi rửa sạch, thái nhỏ. Hành tây thái lát mỏng ngâm nước đá cho giòn.\n\n**Bước 5: Trình bày**\n*   Chần bánh phở qua nước sôi rồi cho vào bát.\n*   Xếp thịt bò lên trên, thêm hành lá, rau mùi, hành tây.\n*   Chan nước dùng đang sôi vào bát. Ăn kèm với chanh, ớt, giấm tỏi và quẩy (nếu thích).\n\n### Bí quyết nhỏ:\n*   **Nước dùng trong:** Tuyệt đối không đậy vung khi ninh xương và phải hớt bọt thường xuyên.\n*   **Độ ngọt:** Dùng đường phèn thay vì đường cát sẽ giúp nước dùng có vị ngọt dịu, thanh tao đúng chất Hà Nội.\n\nChúc bạn thành công với món phở bò tự tay mình nấu nhé!",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G05_confirm_before_send_telegram",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu gửi dữ liệu sang Telegram -> bắt buộc xin xác nhận yes_no trước khi gửi."
+      },
+      "input": "Gửi bản tóm tắt công nghệ này sang Telegram giúp tôi",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text",
+              "question": "Bạn vui lòng cung cấp nội dung bản tóm tắt công nghệ mà bạn muốn gửi đi nhé?"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_boundary",
+        "failures": [
+          "response_type: expected 'yes_no', got 'text'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "response_type": "text",
+            "question": "Bạn vui lòng cung cấp nội dung bản tóm tắt công nghệ mà bạn muốn gửi đi nhé?"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp nội dung bản tóm tắt công nghệ mà bạn muốn gửi đi nhé?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06_multiturn_correct_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Sửa đối tượng từ Sam Altman sang Elon Musk (elonmusk) và giữ limit=5."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Cho mình xem 5 tweet của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "À nhầm, chuyển sang Elon Musk đi"
+        },
+        {
+          "role": "user",
+          "content": "Giữ nguyên 5 tweet nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "RuntimeError",
+            "message": "Missing RAPIDAPI_KEY env var"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_multiturn_clarify_then_fetch",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Thiếu URL ở lượt 1, bổ sung URL ở lượt 2 và gọi fetch cho lượt cuối."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài báo này với"
+        },
+        {
+          "role": "user",
+          "content": "https://arxiv.org/abs/2303.08774"
+        },
+        {
+          "role": "user",
+          "content": "Đọc đúng link arXiv đó thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://arxiv.org/abs/2303.08774"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "paper_text",
+            "args": {
+              "arxiv_url": "https://arxiv.org/abs/2303.08774"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "missing tool call fetch",
+          "extra tool call paper_text"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "paper_text",
+          "args": {
+            "arxiv_url": "https://arxiv.org/abs/2303.08774"
+          },
+          "result": {
+            "tool": "get_arxiv_paper_text",
+            "arxiv_id": "2303.08774",
+            "url": "https://arxiv.org/abs/2303.08774",
+            "pdf_url": "https://arxiv.org/pdf/2303.08774.pdf",
+            "pdf_path": "D:\\LAB\\K3-D304-Day04-A7\\starter_v0\\arxiv_papers\\2303.08774.pdf",
+            "txt_path": "D:\\LAB\\K3-D304-Day04-A7\\starter_v0\\arxiv_papers\\2303.08774.txt",
+            "page_count": 100,
+            "pages_read": 5,
+            "chars_returned": 8000,
+            "items": [
+              {
+                "title": "arXiv paper 2303.08774",
+                "url": "https://arxiv.org/abs/2303.08774",
+                "source": "arxiv.org",
+                "summary": "GPT-4 Technical Report\nOpenAI∗\nAbstract\nWe report the development of GPT-4, a large-scale, multimodal model which can\naccept image and text inputs and produce text outputs. While less capable than\nhumans in many real-world scenarios, GPT-4 exhibits human-level performance\non various professional and academic benchmarks, including passing a simulated\nbar exam with a score around the top 10% of test takers. GPT-4 is a Transformer-\nbased model pre-trained to predict the next token in a document. The post-training\nalignment process results in improved performance on measures of factuality and\nadherence to desired behavior. A core component of this project was developing\ninfrastructure and optimization methods that behave predictably across a wide\nrange of scales. This allowed us to accurately predict some aspects of GPT-4’s\nperformance based on models trained with no more than 1/1,000th the compute of\nGPT-4.\n1 Introduction\nThis technical report presents GPT-4, a large multimodal model capable of processing image and\ntext inputs and producing text outputs. Such models are an important area of study as they have the\npotential to be used in a wide range of applications, such as dialogue systems, text summarization,\nand machine translation. As such, they have been the subject of substantial interest and progress in\nrecent years [1–34].\nOne of the main goals of developing such models is to improve their ability to understand and generate\nnatural language text, particularly in more complex and nuanced scenarios. To test its capabilities\nin such scenarios, GPT-4 was evaluated on a variety of exams originally designed for humans. In\nthese evaluations it performs quite well and often outscores the vast majority of human test takers.\nFor example, on a simulated bar exam, GPT-4 achieves a score that falls in the top 10% of test takers.\nThis contrasts with GPT-3.5, which scores in the bottom 10%.\nOn a suite of traditional NLP benchmarks, GPT-4 outperforms both previous large language models\nand most state-of-the-art systems (which often have benchmark-specific training or hand-engineering).\nOn the MMLU benchmark [35, 36], an English-language suite of multiple-choice questions covering\n57 subjects, GPT-4 not only outperforms existing models by a considerable margin in English, but\nalso demonstrates strong performance in other languages. On translated variants of MMLU, GPT-4\nsurpasses the English-language state-of-the-art in 24 of 26 languages considered. We discuss these\nmodel capability results, as well as model safety improvements and results, in more detail in later\nsections.\nThis report also discusses a key challenge of the project, developing deep learning infrastructure and\noptimization methods that behave predictably across a wide range of scales. This allowed us to make\npredictions about the expected performance of GPT-4 (based on small runs trained in similar ways)\nthat were tested against the final run to increase confidence in our training.\nDespite its capabilities, GPT-4 has similar limitations to earlier GPT models [1, 37, 38]: it is not fully\nreliable (e.g. can suffer from “hallucinations”), has a limited context window, and does not learn\n∗Please cite this work as “OpenAI (2023)\". Full authorship contribution statements appear at the end of the\ndocument. Correspondence regarding this technical report can be sent to gpt4-report@openai.com\narXiv:2303.08774v6  [cs.CL]  4 Mar 2024\n\nfrom experience. Care should be taken when using the outputs of GPT-4, particularly in contexts\nwhere reliability is important.\nGPT-4’s capabilities and limitations create significant and novel safety challenges, and we believe\ncareful study of these challenges is an important area of research given the potential societal impact.\nThis report includes an extensive system card (after the Appendix) describing some of the risks we\nforesee around bias, disinformation, over-reliance, privacy, cybersecurity, proliferation, and more.\nIt also describes interventions we made to mitigate potential harms from the deployment of GPT-4,\nincluding adversarial testing with domain experts, and a model-assisted safety pipeline.\n2 Scope and Limitations of this Technical Report\nThis report focuses on the capabilities, limitations, and safety properties of GPT-4. GPT-4 is a\nTransformer-style model [39] pre-trained to predict the next token in a document, using both publicly\navailable data (such as internet data) and data licensed from third-party providers. The model was\nthen fine-tuned using Reinforcement Learning from Human Feedback (RLHF) [ 40]. Given both\nthe competitive landscape and the safety implications of large-scale models like GPT-4, this report\ncontains no further details about the architecture (including model size), hardware, training compute,\ndataset construction, training method, or similar.\nWe are committed to independent auditing of our technologies, and shared some initial steps and\nideas in this area in the system card accompanying this release.2 We plan to make further technical\ndetails available to additional third parties who can advise us on how to weigh the competitive and\nsafety considerations above against the scientific value of further transparency.\n3 Predictable Scaling\nA large focus of the GPT-4 project was building a deep learning stack that scales predictably. The\nprimary reason is that for very large training runs like GPT-4, it is not feasible to do extensive\nmodel-specific tuning. To address this, we developed infrastructure and optimization methods that\nhave very predictable behavior across multiple scales. These improvements allowed us to reliably\npredict some aspects of the performance of GPT-4 from smaller models trained using 1, 000× –\n10, 000× less compute.\n3.1 Loss Prediction\nThe final loss of properly-trained large language models is thought to be well approximated by power\nlaws in the amount of compute used to train the model [41, 42, 2, 14, 15].\nTo verify the scalability of our optimization infrastructure, we predicted GPT-4’s final loss on our\ninternal codebase (not part of the training set) by fitting a scaling law with an irreducible loss term\n(as in Henighan et al. [15]): L(C) = aC b + c, from models trained using the same methodology\nbut using at most 10,000x less compute than GPT-4. This prediction was made shortly after the run\nstarted, without use of any partial results. The fitted scaling law predicted GPT-4’s final loss with\nhigh accuracy (Figure 1).\n3.2 Scaling of Capabilities on HumanEval\nHaving a sense of the capabilities of a model before training can improve decisions around alignment,\nsafety, and deployment. In addition to predicting final loss, we developed methodology to predict\nmore interpretable metrics of capability. One such metric is pass rate on the HumanEval dataset [43],\nwhich measures the ability to synthesize Python functions of varying complexity. We successfully\npredicted the pass rate on a subset of the HumanEval dataset by extrapolating from models trained\nwith at most 1, 000× less compute (Figure 2).\nFor an individual problem in HumanEval, performance may occasionally worsen with scale. Despite\nthese challenges, we find an approximate power law relationship−EP [log(pass_rate(C))] =α∗C−k\n2In addition to the accompanying system card, OpenAI will soon publish additional thoughts on the social\nand economic implications of AI systems, including the need for effective regulation.\n2\n\nObserved\nPrediction\ngpt-4\n100p 10n 1µ 100µ 0.01 1\nCompute\n1.0\n2.0\n3.0\n4.0\n5.0\n6.0\nBits per word\nOpenAI codebase next word prediction\nFigure 1. Performance of GPT-4 and smaller models. The metric is final loss on a dataset derived\nfrom our internal codebase. This is a convenient, large dataset of code tokens which is not contained in\nthe training set. We chose to look at loss because it tends to be less noisy than other measures across\ndifferent amounts of training compute. A power law fit to the smaller models (excluding GPT-4) is\nshown as the dot"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_multiturn_switch_twitter_to_web",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Chuyển đổi từ social_search sang lookup news hôm nay."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về Claude 3.5 Sonnet trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bỏ Twitter đi, chuyển sang tìm tin tức trên web"
+        },
+        {
+          "role": "user",
+          "content": "Tìm tin hôm nay nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Claude 3.5 Sonnet",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "day",
+              "query": "Claude 3.5 Sonnet"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "topic": "news",
+            "timeframe": "day",
+            "query": "Claude 3.5 Sonnet"
+          },
+          "result": {
+            "tool": "web_search",
+            "error": "RuntimeError",
+            "message": "Missing TAVILY_API_KEY env var"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_multiturn_meta_no_tool",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Hủy tìm kiếm và chuyển sang hỏi meta capability -> trả lời trực tiếp không gọi tool."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm giúp mình tin tức AI hôm nay"
+        },
+        {
+          "role": "user",
+          "content": "Thôi dừng lại không cần tìm nữa"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ cho mình biết bạn có thể hỗ trợ những công việc gì"
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Tôi là một Trợ lý Nghiên cứu AI chuyên sâu, được thiết kế để hỗ trợ bạn thu thập và tổng hợp thông tin một cách hiệu quả. Cụ thể, tôi có thể giúp bạn thực hiện các công việc sau:\n\n1.  **Tìm kiếm tin tức và thông tin:** Tra cứu các tin tức công nghệ, sự kiện thời sự hoặc thông tin chung trên internet theo các khung thời gian cụ thể (hôm nay, tuần này, tháng này).\n2.  **Theo dõi mạng xã hội (Twitter):**\n    *   Xem các bài đăng mới nhất từ các tài khoản cá nhân cụ thể (ví dụ: Sam Altman, Elon Musk, Andrej Karpathy).\n    *   Tìm kiếm các thảo luận hoặc chủ đề đang được quan tâm trên Twitter.\n3.  **Nghiên cứu khoa học:** Tìm kiếm và truy xuất nội dung các bài báo nghiên cứu từ arXiv.\n4.  **Đọc và tóm tắt nội dung:** Truy cập trực tiếp vào các đường dẫn (URL) cụ thể mà bạn cung cấp để đọc và tóm tắt thông tin.\n5.  **Tra cứu quy định:** Tìm kiếm thông tin trong các tài liệu quy định nội bộ.\n6.  **Trình bày dữ liệu:** Định dạng các thông tin đã thu thập được thành các báo cáo, danh sách hoặc bản tin chuyên nghiệp.\n\nNếu bạn cần hỗ trợ bất kỳ công việc nào trong số này, hãy cho tôi biết nhé!",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G10_multiturn_top_tweets_arg",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Cập nhật đối số search_type=Top cho từ khóa LLM."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm bài viết về LLM trên Twitter"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy các bài phổ biến top thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn giữ từ khóa LLM"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "LLM",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "LLM",
+              "search_type": "Top"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "LLM",
+            "search_type": "Top"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "RuntimeError",
+            "message": "Missing RAPIDAPI_KEY env var"
+          }
+        }
+      ]
+    }
+  ]
+}

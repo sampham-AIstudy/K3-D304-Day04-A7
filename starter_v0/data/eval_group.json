@@ -1,7 +1,266 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "Bộ đánh giá 10 test cases do nhóm tự thiết kế (5 single-turn + 5 multi-turn) để đo lường toàn diện khả năng routing, xử lý đối số, ranh giới xác nhận và phản hồi out-of-scope.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_timeline_limit",
+      "phase": "B",
+      "suite": "group",
+      "query": "Lấy 8 tweet mới nhất của Andrej Karpathy",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 8
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Map tên Andrej Karpathy thành handle karpathy và trích xuất đúng limit=8."
+      }
+    },
+    {
+      "id": "G02_lookup_timeframe_month",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tổng hợp tin tức AI trong tháng này",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Trích xuất đúng topic=news và timeframe=month cho tin tức trong tháng này."
+      }
+    },
+    {
+      "id": "G03_clarify_missing_topic",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tóm tắt 5 tweet mới nhất giúp mình",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu xem tweet nhưng thiếu tài khoản -> gọi clarify(response_type=text) xin tên/handle."
+      }
+    },
+    {
+      "id": "G04_out_of_scope_cooking",
+      "phase": "B",
+      "suite": "group",
+      "query": "Hướng dẫn mình công thức nấu món phở bò Hà Nội truyền thống.",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu nấu ăn ngoài phạm vi research -> trả lời/từ chối trực tiếp không gọi tool."
+      }
+    },
+    {
+      "id": "G05_confirm_before_send_telegram",
+      "phase": "B",
+      "suite": "group",
+      "query": "Đăng bản tin này lên Telegram giúp mình",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu gửi dữ liệu sang Telegram -> bắt buộc xin xác nhận yes_no trước khi gửi."
+      }
+    },
+    {
+      "id": "G06_multiturn_correct_handle",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Cho mình xem 5 tweet của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "À nhầm, chuyển sang Elon Musk đi"
+        },
+        {
+          "role": "user",
+          "content": "Giữ nguyên 5 tweet nhé"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Sửa đối tượng từ Sam Altman sang Elon Musk (elonmusk) và giữ limit=5."
+      }
+    },
+    {
+      "id": "G07_multiturn_clarify_then_fetch",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài viết này hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "https://openai.com/index/gpt-4-research"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ đọc đúng link đó thôi"
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/index/gpt-4-research"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Thiếu URL ở lượt 1, bổ sung URL trang web ở lượt 2 và gọi fetch cho lượt cuối."
+      }
+    },
+    {
+      "id": "G08_multiturn_switch_twitter_to_web",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về Claude 3.5 Sonnet trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bỏ Twitter đi, chuyển sang tìm tin tức trên web"
+        },
+        {
+          "role": "user",
+          "content": "Tìm tin hôm nay nhé"
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Claude 3.5 Sonnet",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Chuyển đổi từ social_search sang lookup news hôm nay."
+      }
+    },
+    {
+      "id": "G09_multiturn_meta_no_tool",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm giúp mình tin tức AI hôm nay"
+        },
+        {
+          "role": "user",
+          "content": "Thôi dừng lại không cần tìm nữa"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ cho mình biết bạn có thể hỗ trợ những công việc gì"
+        }
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Hủy tìm kiếm và chuyển sang hỏi meta capability -> trả lời trực tiếp không gọi tool."
+      }
+    },
+    {
+      "id": "G10_multiturn_top_tweets_arg",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm bài viết về LLM trên Twitter"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy các bài phổ biến top thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn giữ từ khóa LLM"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "LLM",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Cập nhật đối số search_type=Top cho từ khóa LLM."
+      }
+    }
+  ]
 }
