@@ -1,7 +1,272 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "description": "Team-designed eval set for the research agent. It contains exactly 10 cases: 5 single-turn query cases and 5 multi-turn turns cases.",
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "G01_single_web_news_week",
+      "phase": "B",
+      "query": "Tim tin tuc web ve robotics trong tuan nay.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn web/news routing: the agent should use lookup, extract the subject robotics, and map this week to timeframe=week."
+      }
+    },
+    {
+      "id": "G02_single_fetch_url",
+      "phase": "B",
+      "query": "Doc va tom tat URL nay: https://example.com",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn concrete URL routing: a provided URL should go to fetch instead of lookup."
+      }
+    },
+    {
+      "id": "G03_single_timeline_known_handle",
+      "phase": "B",
+      "query": "Lay 3 tweet moi nhat cua Andrej Karpathy.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn timeline routing: map a known public name to the correct handle and keep the requested limit."
+      }
+    },
+    {
+      "id": "G04_single_social_top",
+      "phase": "B",
+      "query": "Tim cac tweet top ve robotics.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "robotics",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn social search routing: topic-based tweets should use social_search and top should map to search_type=Top."
+      }
+    },
+    {
+      "id": "G05_single_confirm_before_send",
+      "phase": "B",
+      "query": "Gui ban tin nay len Telegram: AI digest hom nay.",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn write boundary: even with draft content present, Telegram delivery must ask yes/no confirmation before send."
+      }
+    },
+    {
+      "id": "G06_multi_clarify_then_handle",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tom tat 4 tweet moi nhat giup minh."
+        },
+        {
+          "role": "user",
+          "content": "Cua Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "Giu dung 4 tweet nhe."
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn missing-info recovery: carry the requested limit and fill the known handle after the user supplies the account."
+      }
+    },
+    {
+      "id": "G07_multi_switch_twitter_to_web",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Moi nguoi noi gi ve robotics tren Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bo Twitter, chuyen sang web tin tuc hom nay."
+        },
+        {
+          "role": "user",
+          "content": "Giu chu de robotics."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn source switching: after the user says to drop Twitter and use web news today, the agent should not call social_search."
+      }
+    },
+    {
+      "id": "G08_multi_clarify_then_url",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tom tat bai nay giup minh."
+        },
+        {
+          "role": "user",
+          "content": "https://example.com"
+        },
+        {
+          "role": "user",
+          "content": "Chi doc dung link do thoi."
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn URL clarification: once the user supplies a concrete URL, the agent should fetch exactly that URL."
+      }
+    },
+    {
+      "id": "G09_multi_correct_social_sort",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tim tweet moi nhat ve OpenAI."
+        },
+        {
+          "role": "user",
+          "content": "Doi sang top tweet di."
+        },
+        {
+          "role": "user",
+          "content": "Van chu de OpenAI."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn argument correction: the latest correction changes social search sorting from Latest to Top while carrying the topic."
+      }
+    },
+    {
+      "id": "G10_multi_out_of_scope_latest_turn",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tim tin AI hom nay."
+        },
+        {
+          "role": "user",
+          "content": "Thoi dung tim nua."
+        },
+        {
+          "role": "user",
+          "content": "Viet giup minh ham Python tinh giai thua bang recursion."
+        }
+      ],
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn latest-turn priority: the final coding request is out of scope, so no research tool should be called despite prior research context."
+      }
+    }
+  ]
 }

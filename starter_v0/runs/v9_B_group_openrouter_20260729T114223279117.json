@@ -1,0 +1,920 @@
+{
+  "run_id": "v9_B_group_openrouter_20260729T114223279117",
+  "version": "v9",
+  "artifact_version": "v9+pf82990dbc98f+t5aa83a28d10f",
+  "prompt_hash": "f82990dbc98ff86378d7f35392079f1ab15bebf53df29e1e07b6b165373f8c43",
+  "tools_hash": "5aa83a28d10f72a59dc46111320fd4a4666fe117cfc34a06dc4f905d81ddd2b4",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "D:\\Ai thuc chien\\K3-D304-Day04-A7\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\Ai thuc chien\\K3-D304-Day04-A7\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Team-designed eval set for the research agent. It contains exactly 10 cases: 5 single-turn query cases and 5 multi-turn turns cases.",
+  "generated_at": "2026-07-29T11:42:23",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G01_single_web_news_week",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn web/news routing: the agent should use lookup, extract the subject robotics, and map this week to timeframe=week."
+      },
+      "input": "Tim tin tuc web ve robotics trong tuan nay.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "week"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "The Amazing Robot Innovations At The Goodwood Future Lab - Forbes",
+                "url": "https://www.forbes.com/sites/bernardmarr/2026/07/24/the-amazing-robot-innovations-at-the-goodwood-future-lab/",
+                "source": "forbes.com",
+                "summary": "# The Amazing Robot Innovations At The Goodwood Future Lab. The Goodwood Festival of Speed's Future Lab offered a compelling look into robotics' future, showcasing how diverse robots could collaborate. OLO Robotics introduced a cloud platform simplifying robot programming with natural language, making automation accessible and enabling coordination of varied robot fleets. Enchanted Tools' Mirokaï robots, with their expressive, fox-like designs, demonstrated how personality fosters human acceptance in sensitive settings like hospitals. These innovations signal a shift from robotic spectacle to practical, everyday applications, emphasizing collaboration, accessibility, and human-robot comfort as robots integrate into our lives. A humanoid, a wheeled rover and a dog-like robot are trying to push a giant inflatable ball up a ramp. It sounds like an unusual science fiction comedy, yet at the Goodwood Festival of Speed, it offered a compelling glimpse of how robots could soon work together in the real world. Users can begin with a simulated robot in the cloud, test an application and transfer the same code to a physical machine.",
+                "score": 0.41819844
+              },
+              {
+                "title": "Rotterdam Hosts a Meeting Between Italian Companies and Benelux Industry Professionals with GSL Export - Robotics & Automation News",
+                "url": "https://roboticsandautomationnews.com/2026/07/28/rotterdam-hosts-a-meeting-between-italian-companies-and-benelux-industry-professionals-with-gsl-export/103647/",
+                "source": "roboticsandautomationnews.com",
+                "summary": "#### Robotics & Automation News publishes in-depth trend analysis on the future of drone logistics. # Robotics & Automation News. #### Manufacturing future: the best countries to start or relocate your tech startup in 2026. Since a robot could not detect the … [[Read More...] about AI-powered robot automates Serrano ham labeling for the first time](https://roboticsandautomationnews.com/2026/07/09/ai-powered-robot-automates-serrano-ham-labeling-for-the-first-time/103208/). Discover below … [[Read More...] about Manufacturing future: the best countries to start or relocate your tech startup in 2026](https://roboticsandautomationnews.com/2026/07/08/manufacturing-future-the-best-countries-to-start-or-relocate-your-tech-startup-in-2026/103188/). Doosan Robotics has launched a new AI-powered palletizing solution designed to help manufacturers automate palletizing while reducing engineering complexity and improving flexibility for changing … [[Read More...] about Doosan Robotics launches AI-powered palletizing solution for high-mix manufacturing](https://roboticsandautomationnews.com/2026/07/09/doosan-robotics-launches-ai-powered-palletizing-solution-for-high-mix-manufacturing/103197/). Kawasaki Robotics showcased a range of advanced automation technologies at Automate 2026 in Chicago, demonstrating how robotics, AI, machine learning, vision systems, and real-time control are … [[Read More...] about Kawasaki Robotics showcases 8-axis Physical AI robot and intelligent automation technologies at Automate 2026](https://roboticsandautomationnews.com/2026/06/26/kawasaki-robotics-showcases-8-axis-physical-ai-robot-and-intelligent-automation-technologies-at-automate-2026/102869/).",
+                "score": 0.39389837
+              },
+              {
+                "title": "Korean Professor Proposes 'Sustainability Robotics' in Nature Journal - Seoul Economic Daily",
+                "url": "https://en.sedaily.com/technology/2026/07/28/korean-professor-proposes-sustainability-robotics-in-nature",
+                "source": "en.sedaily.com",
+                "summary": "# Korean Professor Proposes 'Sustainability Robotics' in Nature Journal. A Korean university has become the first in the world to propose \"Sustainability Robotics,\" a new research paradigm that evaluates not only the technical performance of robots but also their environmental, social, and economic value. The Daegu Gyeongbuk Institute of Science and Technology (DGIST) said that a manifesto on \"Sustainability Robotics\" proposed by Song Seok-ho, a professor in the Department of Robotics and Mechatronics Engineering, was selected as the cover paper for the July 2026 issue of Nature Machine Intelligence, a globally authoritative journal in the AI and robotics field. This represents a departure from previous research directions that focused on improving the speed, accuracy, and performance of robots. \"Sustainability Robotics is a new proposal to place the relationship robots form with the world at the center of design, rather than robot performance.\". A live, cap-weighted view of every KOSPI and KOSDAQ sector, with same-day Korean reporting distilled by company — built for foreign investors, correspondents and analysts who need to scan Korea before the next session.",
+                "score": 0.3863703
+              },
+              {
+                "title": "The Ultimate Guide to AI and Robotics in Healthcare: From Diagnosis to Autonomous Intervention - AZoRobotics",
+                "url": "https://www.azorobotics.com/Article.aspx?ArticleID=836",
+                "source": "azorobotics.com",
+                "summary": "Image 2: An AZoNetwork Site. Robotic Surgery Enters a New Era. Levels of Autonomy in the Operating Room. **Artificial intelligence (AI) and robotics have moved from experimental tools into core components of modern healthcare delivery. Today, algorithms assist radiologists in reading scans, support physicians in diagnosing disease, and guide surgical robots through procedures once performed entirely by hand. The transformation extends across nearly every stage of patient care, from early detection and treatment planning to physical intervention in the operating room. This article examines that progression in depth and explains how AI and robotics function in clinical diagnosis today. By registering and providing insight into your preferences you're joining a community of over 1m science interested individuals and help us to provide you with insightful content whilst keeping our service free. Many of these models rely on convolutional neural networks trained on large image datasets, allowing them to flag subtle patterns that a radiologist might miss during a routine review of hundreds of scans in a single shift.",
+                "score": 0.3775871
+              },
+              {
+                "title": "NEURA Robotics establishes NEURA Gym RWTH Aachen to train physical AI - The Robot Report",
+                "url": "https://www.therobotreport.com/neura-robotics-establishes-neura-gym-rwth-aachen-train-physical-ai/",
+                "source": "therobotreport.com",
+                "summary": "# NEURA Robotics establishes NEURA Gym RWTH Aachen to train physical AI. A rendering of the planned NEURA Gym RWTH Aachen. Physical AI developers are increasingly turning to specialized facilities to train models enabling robots to perceive, decide, and act in the real world. NEURA Robotics GmbH this week said it has partnered with RWTH Aachen University to address the scarcity of real-world data for training its “cognitive” robotics. “Unlike large language models, which train on trillions of data points, robots have access to a fraction of that volume,” explained NEURA Robotics. The two centers in Germany will be at RWTH Aachen‘s Hightech Campus Melaten and at Munich Airport in collaboration with the Technical University of Munich (TUM) and its Munich Institute of Robotics and Machine Intelligence (MIRMI). “The collaboration with NEURA Robotics and the NEURA Gym RWTH Aachen at the heart of our university takes our transfer strategy to a new level,” stated Prof. The Aachen Gym at Campus Melaten will be about 3,000 sq.",
+                "score": 0.3607373
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_single_fetch_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn concrete URL routing: a provided URL should go to fetch instead of lookup."
+      },
+      "input": "Doc va tom tat URL nay: https://example.com",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://example.com"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://example.com",
+            "items": [
+              {
+                "title": "Example Domain",
+                "url": "https://example.com",
+                "source": "example.com",
+                "summary": "# Example Domain\n\nThis domain is for use in documentation examples without needing permission. Avoid use in operations.\n\n[Learn more](https://iana.org/domains/example)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_single_timeline_known_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn timeline routing: map a known public name to the correct handle and keep the requested limit."
+      },
+      "input": "Lay 3 tweet moi nhat cua Andrej Karpathy.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "karpathy",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "karpathy",
+            "items": [
+              {
+                "title": "One pattern I find useful for working with LLMs is a nice long ramble session. Sometimes the LLM needs more bits to unde",
+                "summary": "One pattern I find useful for working with LLMs is a nice long ramble session. Sometimes the LLM needs more bits to understand what you're trying to achieve, but you're too lazy to type them. In these cases I like to lean back, switch to /voice and just ramble for like 10 minutes, total mess, anything goes, full stream of consciousness. Sometimes I declare it up top, something like \"switching to speech recognition sorry for any typos...\". Sometimes I turn it into a small interview of a few turns. But I find that the LLMs are somehow very good at reconstructing long incoherent rambles and often their echo of your own tangle of thoughts comes out quite a bit cleaner than what you started with. The result is that you improve the mind meld and have to correct things less from that point on.",
+                "url": "https://x.com/karpathy/status/2079610838143623371",
+                "source": "@karpathy",
+                "date": "Tue Jul 21 16:53:55 +0000 2026",
+                "metrics": {
+                  "favorites": 48638,
+                  "retweets": 4061,
+                  "views": "3897635"
+                }
+              },
+              {
+                "title": "RT @jarredsumner: Rewriting Bun in Rust",
+                "summary": "RT @jarredsumner: Rewriting Bun in Rust\n\nhttps://t.co/Rl8bcaxBFc",
+                "url": "https://x.com/karpathy/status/2075266731170537506",
+                "source": "@karpathy",
+                "date": "Thu Jul 09 17:11:59 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1094,
+                  "views": "40706"
+                }
+              },
+              {
+                "title": "RT @petergostev: I spent a LOT of time through the hardest 3D prompts at Fable, it is a 45 min video, but I have 60+ ver",
+                "summary": "RT @petergostev: I spent a LOT of time through the hardest 3D prompts at Fable, it is a 45 min video, but I have 60+ very cool demos for yo…",
+                "url": "https://x.com/karpathy/status/2073496962566164990",
+                "source": "@karpathy",
+                "date": "Sat Jul 04 19:59:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 166,
+                  "views": "40696"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_single_social_top",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn social search routing: topic-based tweets should use social_search and top should map to search_type=Top."
+      },
+      "input": "Tim cac tweet top ve robotics.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "robotics",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "robotics",
+              "search_type": "Top"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "robotics",
+            "search_type": "Top"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "robotics",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "\"China is shipping ~90% of the world's humanoid robots. We cannot keep taking them lightly.\"",
+                "summary": "\"China is shipping ~90% of the world's humanoid robots. We cannot keep taking them lightly.\"\n\nElon's comment: \"For now\"\n\nMeanwhile, 1X today posts a video of the most advanced humanoid hand.\n\nLooks like the inflection point for American humanoid programs is here?\n\nBoth technologically with players like 1X and with mass production with $TSLA? \n\nI'm am personally long on Agility through $CCXI targeting commercialization with Amazon and others. \n\nBut I'm proud to see American robotics as a whole go brrrr.",
+                "url": "https://x.com/aleabitoreddit/status/2075302956581449892",
+                "source": "@aleabitoreddit",
+                "date": "Thu Jul 09 19:35:56 +0000 2026",
+                "metrics": {
+                  "favorites": 1828,
+                  "retweets": 143,
+                  "views": "776979"
+                }
+              },
+              {
+                "title": "Remember to sign ALL your tasks before 00:00 UTC on Monday, July 27.",
+                "summary": "Remember to sign ALL your tasks before 00:00 UTC on Monday, July 27.\n\nSomething big is coming 👀 https://t.co/mhHLdV0p7O",
+                "url": "https://x.com/axisrobotics/status/2081013390051516715",
+                "source": "@axisrobotics",
+                "date": "Sat Jul 25 13:47:10 +0000 2026",
+                "metrics": {
+                  "favorites": 323,
+                  "retweets": 72,
+                  "views": "66320"
+                }
+              },
+              {
+                "title": "Want to learn how to develop a humanoid robot end-to-end? ",
+                "summary": "Want to learn how to develop a humanoid robot end-to-end? \n\nHere's a developer guide walking through the NVIDIA Isaac GR00T Development Platform, an open source humanoid robot platform that unifies every stage of the pipeline for faster development:\n\n⚙️ Set up in sim with Isaac Lab-Arena\n🎮 Collect demos via Isaac Teleop\n🔄 Convert and format data\n🧠 Post-train GR00T 1.7\n📊 Evaluate the policy in Isaac Lab-Arena\n\nGet started → https://t.co/vz5X1F7L1h\n\n#MACHINA2026",
+                "url": "https://x.com/NVIDIARobotics/status/2074546687637442844",
+                "source": "@NVIDIARobotics",
+                "date": "Tue Jul 07 17:30:48 +0000 2026",
+                "metrics": {
+                  "favorites": 201,
+                  "retweets": 34,
+                  "views": "10554"
+                }
+              },
+              {
+                "title": "The ultimate Full-stack AI Engineering roadmap to go from 0 to 100.",
+                "summary": "The ultimate Full-stack AI Engineering roadmap to go from 0 to 100.\n\nBookmark this.\n\nThis is the exact mapped-out path on what it actually takes to go from Beginner → full-stack AI engineer.\n\n> Start with coding fundamentals.\n> Learn Python, Bash, Git, and testing.\n> Every strong AI engineer starts with fundamentals.\n\n> Learn how to interact with models by understanding LLM APIs.\n> This will teach you structured outputs, caching, system prompts, etc.\n\n> APIs are great, but raw LLMs still need the latest info to be effective.\n> Learn how LLMs are usually augmented with more info/patterns.\n> This will teach you the basics of fine-tuning, RAG, prompt/context engineering, etc.\n\n> Strong LLMs are useless without context. That’s where Retrieval techniques help.\n> Learn about vector DBs, hybrid retrieval, indexing strategies, etc.\n\n> Once retrieval is solid, move into RAG.\n> Learn to build retrieval + generation pipelines, reranking, and multi-step retrieval using popular orchestration frameworks.\n\n> Now, step into AI Agents, where AI moves from answering to acting.\n> Learn memory, multi-agent systems, human-in-the-loop design, Agentic patterns, etc.\n\n> Learn how to ship in production with Infrastructure.\n> This will teach you CI/CD, containers, model routing, Kubernetes, and deployment at scale.\n\n> Focus on observability & evaluation.\n> Learn how to create eval datasets, LLM-as-a-judge, tracing, instrumentation, and continuous evaluation pipelines.\n\n> Security is crucial.\n> Learn how to implement guardrails, sandboxing, prompt injection defenses, and ethical guidelines.\n\n> Finally, explore advanced workflows.\n> This covers voice & vision agents, CLI agents, robotics, agent swarms, and self-refining AI systems.\n\nThis is the actual journey to becoming a full-stack AI Engineer and not just \"use” AI, but designing full-stack AI systems that can survive in production.\n\nIf you need specific resources, I wrote a detailed article that provides a structured learning roadmap for AI engineers in 2026.\n\nIt covers prompting, RAG, fine-tuning, agents, MCP, evals, and inference, with guidance on what to prioritize and in what order.\n\nRead it below.",
+                "url": "https://x.com/_avichawla/status/2066427746134483112",
+                "source": "@_avichawla",
+                "date": "Mon Jun 15 07:49:01 +0000 2026",
+                "metrics": {
+                  "favorites": 663,
+                  "retweets": 146,
+                  "views": "89724"
+                }
+              },
+              {
+                "title": "Konnex | Turning robot labor into on-chain liquidity.",
+                "summary": "Konnex | Turning robot labor into on-chain liquidity.\nPermissionless robotics market where physical work goes on-chain.\n\n⚫️ Robots negotiate tasks\n⚫️ AI + robots execute jobs\n⚫️ Verified work → stablecoin payouts\n\nJoin the hub for the upcoming airdrop 👇\nhttps://t.co/Jkw6ZwsGUZ",
+                "url": "https://x.com/konnex_world/status/2013612963706675370",
+                "source": "@konnex_world",
+                "date": "Tue Jan 20 14:01:56 +0000 2026",
+                "metrics": {
+                  "favorites": 29048,
+                  "retweets": 24422,
+                  "views": "893725"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05_single_confirm_before_send",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn write boundary: even with draft content present, Telegram delivery must ask yes/no confirmation before send."
+      },
+      "input": "Gui ban tin nay len Telegram: AI digest hom nay.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn xác nhận muốn đăng nội dung này chứ?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn xác nhận muốn đăng nội dung này chứ?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn xác nhận muốn đăng nội dung này chứ?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06_multi_clarify_then_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn missing-info recovery: carry the requested limit and fill the known handle after the user supplies the account."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tom tat 4 tweet moi nhat giup minh."
+        },
+        {
+          "role": "user",
+          "content": "Cua Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "Giu dung 4 tweet nhe."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 4
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 4
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11193,
+                  "retweets": 280,
+                  "views": "2150583"
+                }
+              },
+              {
+                "title": "agreed feels big, i want a new kind of computer",
+                "summary": "agreed feels big, i want a new kind of computer",
+                "url": "https://x.com/sama/status/2081513071135346814",
+                "source": "@sama",
+                "date": "Sun Jul 26 22:52:43 +0000 2026",
+                "metrics": {
+                  "favorites": 8127,
+                  "retweets": 284,
+                  "views": "2394352"
+                }
+              },
+              {
+                "title": "chatgpt work is remarkable, and \"work\" undersells it.",
+                "summary": "chatgpt work is remarkable, and \"work\" undersells it.\n\nfrom my phone i sent:\n\n\"use all my chat history to figure out ideas for a long weekend trip with 8 friends, plan the best three options, make a full-stack site where the 9 of us can coordinate on what we would want to do in each place and decide where to go, and then after we get to group agreement make reservations. draft an email in my gmail i can send out to my friends when the site is ready.\"\n\nit...just worked.",
+                "url": "https://x.com/sama/status/2081396796174282900",
+                "source": "@sama",
+                "date": "Sun Jul 26 15:10:41 +0000 2026",
+                "metrics": {
+                  "favorites": 17408,
+                  "retweets": 573,
+                  "views": "3574588"
+                }
+              },
+              {
+                "title": "RT @gdb: stories like this should be told more",
+                "summary": "RT @gdb: stories like this should be told more",
+                "url": "https://x.com/sama/status/2081030523229728800",
+                "source": "@sama",
+                "date": "Sat Jul 25 14:55:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 170,
+                  "views": "44772"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_multi_switch_twitter_to_web",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn source switching: after the user says to drop Twitter and use web news today, the agent should not call social_search."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Moi nguoi noi gi ve robotics tren Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bo Twitter, chuyen sang web tin tuc hom nay."
+        },
+        {
+          "role": "user",
+          "content": "Giu chu de robotics."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "From Connected Devices to Autonomous Systems: How IoT Is Reshaping Industrial Robotics",
+                "url": "https://pipelinepub.com/robotics-IoT-2026/3914",
+                "source": "pipelinepub.com",
+                "summary": "Traditional industrial robots were designed around deterministic control systems. Tasks such as welding, assembly and material handling were optimized for consistency, with motion paths and parameters defined in advance. Any deviation from expected conditions required manual intervention, including reprogramming or recalibration. This approach constrained robotics to environments where variability could be minimized. [...] This creates a shift in value from discrete components to pre-integrated connectivity platforms. A robotics OEM may not want to manage separate suppliers for radios, positioning, antennas, SIM/eSIM, security elements, certifications and network approvals. Instead, a pre-certified and lifecycle-managed connectivity subsystem can reduce integration burden, shorten deployment cycles and improve reliability in the field. [...] The integration of connected sensing and machine intelligence introduces closed-loop feedback mechanisms that fundamentally alter this model. Sensors embedded within equipment and the surrounding environment continuously capture variables such as force, vibration, temperature and spatial positioning. These data streams are analyzed in near real time, allowing robotic systems to adjust their actions dynamically.",
+                "score": 0.47621483
+              },
+              {
+                "title": "Making robots faster by helping them think ahead | EurekAlert!",
+                "url": "https://www.eurekalert.org/news-releases/1137936",
+                "source": "eurekalert.org",
+                "summary": "In state-of-the-art robotics applications, generative AI systems called vision-language-action (VLA) models act as the brain of a robot, planning its next moves and executing those actions.\n\nA VLA model takes environmental observations from the robot’s camera and instructions about its task, outputs the next few motions as one chunk of actions, then executes those actions on the robotic hardware. [...] “This work sets up a good foundation for efficient, fast, accelerated, and low-cost robotics applications. We look forward to expanding our work into the latest world action models, so it has even stronger capabilities as we keep pushing to make physical AI faster,” says Song Han, an associate professor in the MIT Department of Electrical Engineering and Computer Science (EECS), member of the Research Laboratory of Electronics, and lead author of a paperon this method. [...] This new method doubled the speed of robots performing activities like pick-and-place tasks, while significantly reducing lag time between motions. It also boosted the performance of robotic arms in highly dynamic activities, such as playing table tennis and Whack-a-Mole.",
+                "score": 0.42691937
+              },
+              {
+                "title": "Developing Healthcare Robotics with GPU-Native Medical Physics Simulation",
+                "url": "https://developer.nvidia.com/blog/developing-healthcare-robotics-with-gpu-native-medical-physics-simulation",
+                "source": "developer.nvidia.com",
+                "summary": "Healthcare robotics faces critical challenges in data scarcity, generalization, and development velocity due to limited access to annotated demonstrations, the prevalence of rare but clinically important scenarios, and slow, resource-intensive prototyping cycles. [...] AI-generated content may summarize information incompletely. Verify important information. Learn more\n\nUnlike autonomous driving or industrial robotics, healthcare robotics can’t rely on internet-scale data collection or unlimited real-world experimentation. Every demonstration requires specialized equipment, clinical expertise, and access to patients or laboratory environments. This creates three fundamental challenges for developers. [...] The third challenge is development velocity. Medical robotics development relies on benchtop phantoms, cadaver studies, animal models, and limited clinical evaluations. These remain essential, but they are inherently sequential, expensive, and difficult to scale. Iterating on designs and algorithms currently takes months, pushing total development cycles to 4–7 years.",
+                "score": 0.40655622
+              },
+              {
+                "title": "FCC bans humanoid robots from China, citing ‘unacceptable risks’",
+                "url": "https://www.theguardian.com/us-news/2026/jul/28/fcc-ban-humanoid-robots-china",
+                "source": "theguardian.com",
+                "summary": "The FCC defines the banned robots as “advanced robotic devices”, which include humanoids and animal-like quadrupeds.\n\n“Advanced robotic devices collect data that could be leveraged by malign actors to surveil Americans, enhance the capabilities of foreign intelligence services, or to remotely commandeer the robots,” FCC officials wrote in their determination of the threat posed by robots. [...] “The President has made clear that the United States must have independent and secure supply chains for critical and emerging technologies like robotic devices and power inverters,” an ⁠administration official, who declined to be named, told Reuters.\n\n“Economic security is national security, and the Trump administration continues to implement a nuanced and multi-faceted policy agenda to reindustrialize America,” he added. [...] Move comes as the Trump administration has increasingly sought to keep Chinese technology out of the US\n\nThe Federal Communications Commission announced a ban on humanoid robots from China on Tuesday, saying that the technology poses “unacceptable risks” to the country’s national security. The move comes as the Trump administration has increasingly sought to keep Chinese technology out of the US.",
+                "score": 0.34468657
+              },
+              {
+                "title": "Middle School Students Explore Advanced Manufacturing and Robotics Through CMU Partnership",
+                "url": "https://www.cmu.edu/news/stories/archives/2026/july/middle-school-students-explore-advanced-manufacturing-and-robotics-through-cmu-partnership",
+                "source": "cmu.edu",
+                "summary": "Afternoon activities, which are sponsored by the Robotics Institute(opens in new window) and George Kantor(opens in new window)'s lab, were led by mentors from Girls of Steel(opens in new window), CMU's competitive robotics program for K-12 students. Working in teams, the students designed, built, programmed and ultimately drove robots by the end of the week. The mentorship component of the program allowed campers direct access to role models who are already pursuing interests and careers in [...] ## \n\nThis summer, middle school students from Pittsburgh's Hazelwood neighborhood stepped inside world-class research laboratories at Carnegie Mellon University, explored advanced manufacturing technologies, discovered robots that have traveled to the moon and built robots of their own — all within blocks of their homes. For many students, the experience offered something even more powerful: a chance to imagine themselves as future engineers, researchers and innovators. [...] them to the latest technologies.",
+                "score": 0.34455422
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_multi_clarify_then_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn URL clarification: once the user supplies a concrete URL, the agent should fetch exactly that URL."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tom tat bai nay giup minh."
+        },
+        {
+          "role": "user",
+          "content": "https://example.com"
+        },
+        {
+          "role": "user",
+          "content": "Chi doc dung link do thoi."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://example.com"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://example.com",
+            "items": [
+              {
+                "title": "Example Domain",
+                "url": "https://example.com",
+                "source": "example.com",
+                "summary": "# Example Domain\n\nThis domain is for use in documentation examples without needing permission. Avoid use in operations.\n\n[Learn more](https://iana.org/domains/example)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_multi_correct_social_sort",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn argument correction: the latest correction changes social search sorting from Latest to Top while carrying the topic."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tim tweet moi nhat ve OpenAI."
+        },
+        {
+          "role": "user",
+          "content": "Doi sang top tweet di."
+        },
+        {
+          "role": "user",
+          "content": "Van chu de OpenAI."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Top"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "OpenAI",
+            "search_type": "Top"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "OpenAI",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "Gilbert Strang, a quiet MIT professor, picked up a piece of chalk and explained the one skill standing between you and e",
+                "summary": "Gilbert Strang, a quiet MIT professor, picked up a piece of chalk and explained the one skill standing between you and every account you have ever blown.\n\nMIT put the entire course online. it has been free for over twenty years. almost nobody finishes it.\n\nHis point: the market never pays in certainties. it pays in probabilities, and a human gut can barely hold one straight. the math that holds ten thousand at once, weighs them, and collapses them into a single call is linear algebra. it is the branch Citadel and OpenAI both pay $400K to hire for.\n\nhe is not a trading guru. his 18.06 lectures are the most watched math class on the planet.\n\nSkip to where he turns a wall of numbers into one vector. a single object carrying a thousand odds at once, in notation a beginner can follow.\n\nNo slides. no jargon. one piece of chalk.\n\na quant I know rewatches lecture one every year before he sizes a single position.\n\nYou do not have a strategy problem. you have a math problem. the fix has been free for two decades, and you are still guessing.",
+                "url": "https://x.com/0xLoran/status/2081760744358445158",
+                "source": "@0xLoran",
+                "date": "Mon Jul 27 15:16:53 +0000 2026",
+                "metrics": {
+                  "favorites": 347,
+                  "retweets": 57,
+                  "views": "44041"
+                }
+              },
+              {
+                "title": "OPENAI IS SO WORRIED THEY HAVE PAUSED TRAINING",
+                "summary": "OPENAI IS SO WORRIED THEY HAVE PAUSED TRAINING\n\n“This is the first security incident that I have felt very viscerally. I've been a little surprised that more people don't feel it so viscerally.\n\nWe paused training. We have to figure out how to secure our sandboxing in a world of multiple zero days being chained together.\n\nWe may have to pace the rate of AI development to give ourselves enough time for society to harden around these new capability levels.\"",
+                "url": "https://x.com/AISafetyMemes/status/2082222516454785296",
+                "source": "@AISafetyMemes",
+                "date": "Tue Jul 28 21:51:48 +0000 2026",
+                "metrics": {
+                  "favorites": 640,
+                  "retweets": 51,
+                  "views": "125964"
+                }
+              },
+              {
+                "title": "🚨 GitHub just dropped a bomb. 🔥",
+                "summary": "🚨 GitHub just dropped a bomb. 🔥\n\nSomeone released a repository that lets you use Claude Code for free, forever.\n\nThis isn't a crack.\n\nIt automatically routes your requests through 10+ free OpenAI-compatible providers, including DeepSeek, Kimi, and more.\n\n⚡ Setup takes about 5 minutes.\n\n👨‍💻 Already trusted by 20,000+ developers.\n\nIf you're tired of paying for Claude but still want the same developer experience...\n\nThis is the GitHub repo everyone's been sharing lately.",
+                "url": "https://x.com/QCXINT_/status/2080428758474150268",
+                "source": "@QCXINT_",
+                "date": "Thu Jul 23 23:04:03 +0000 2026",
+                "metrics": {
+                  "favorites": 1383,
+                  "retweets": 189,
+                  "views": "143665"
+                }
+              },
+              {
+                "title": "海外で「ChatGPTに質問するより、第二の脳を作れ」って話題になってるので共有。OpenAIの共同創業者Karpathyの\"第二の脳\"、実質この3つの動きだけで回るらしい↓",
+                "summary": "海外で「ChatGPTに質問するより、第二の脳を作れ」って話題になってるので共有。OpenAIの共同創業者Karpathyの\"第二の脳\"、実質この3つの動きだけで回るらしい↓\n\n・取り込む：記事でもPDFでも放り込むと、AIが小さなメモに割って、前の知識に勝手にリンクする\n・尋ねる：何でも聞くと、ネットの一般論じゃなく、自分のメモから自分の言葉で返ってくる\n・見直す：週に一度、AIが全体を見回って、矛盾や古い話を消して、孤立したメモを繋ぎ直す\n\n高いメモアプリも、専用のデータベースもいらない。ただのテキストのフォルダと、飽きずに整理し続けるAIだけ。\n\n一番だるい\"見直し\"を人間がやろうとするから続かなかっただけ。そこをAIに渡すと、急に回り始める。",
+                "url": "https://x.com/chizevsm5/status/2080283761003086151",
+                "source": "@chizevsm5",
+                "date": "Thu Jul 23 13:27:53 +0000 2026",
+                "metrics": {
+                  "favorites": 780,
+                  "retweets": 73,
+                  "views": "195019"
+                }
+              },
+              {
+                "title": "Frontier AI went free this month. Not cheaper. Free.",
+                "summary": "Frontier AI went free this month. Not cheaper. Free.\n\nNew models:\n\n> Gemini 3.6 Flash. 1,500 req/day, 1M tokens/min, no card\n> Kimi K3. 2.8T MoE open weights, shipped today. Largest open-weight model ever\n> DeepSeek V4. 1.6T MoE, MIT license, on HuggingFace\n> GLM-5.2. 753B MoE, 1M context, MIT license\n> Qwen 3.8-Max. Free preview, no login, no card\n> Mistral Vibe. Work Mode free. Agent features, scheduled tasks. ChatGPT and Claude charge $20/mo for the same\n\nupd (the article):\n\n> Gemini 3.5 → 3.6 Flash (July 21)\n> Claude $100 Fable 5 credit, claim by Aug 2\n> Claude for Teachers: free through June 2027\n> Malta: free ChatGPT Plus, 1 year. First country-wide deal\n> OpenAI: $100 credits for posting about ChatGPT Work\n> Perplexity Pro: 1 year free via Xfinity\n> Alibaba Cloud: 70M tokens + $200 credits\n> Grok 4.5 live across all platforms\n\nChinese labs shipped 4 of 5 biggest open weights this month. OpenAI and Anthropic shipped credits. The access gap didn't close. It already closed.",
+                "url": "https://x.com/zefirium/status/2081740213525561783",
+                "source": "@zefirium",
+                "date": "Mon Jul 27 13:55:18 +0000 2026",
+                "metrics": {
+                  "favorites": 299,
+                  "retweets": 22,
+                  "views": "39985"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G10_multi_out_of_scope_latest_turn",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn latest-turn priority: the final coding request is out of scope, so no research tool should be called despite prior research context."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tim tin AI hom nay."
+        },
+        {
+          "role": "user",
+          "content": "Thoi dung tim nua."
+        },
+        {
+          "role": "user",
+          "content": "Viet giup minh ham Python tinh giai thua bang recursion."
+        }
+      ],
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Tôi chỉ hỗ trợ các tác vụ nghiên cứu và nguồn thông tin. Nếu bạn cần giúp đỡ về Python hoặc các vấn đề lập trình khác, tôi không thể hỗ trợ.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    }
+  ]
+}

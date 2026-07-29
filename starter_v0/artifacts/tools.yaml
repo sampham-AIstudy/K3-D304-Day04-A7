@@ -9,17 +9,17 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hoi lai nguoi dung khi thieu thong tin hoac can xac nhan. Voi moi hanh dong gui/dang/post/publish/write ra ben ngoai, bat buoc dung response_type=yes_no; khong dung response_type=text cho confirmation."
     parameters:
       type: object
       properties:
         question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kieu tra loi. Dung yes_no cho xac nhan gui/dang/post/publish; dung text cho thong tin thieu nhu handle hoac URL."}
         options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lay cac bai dang gan day cua mot tai khoan cu the. Dung khi user da noi ro account/handle/person; map Sam Altman -> sama, Elon Musk -> elonmusk, Andrej Karpathy -> karpathy. Neu user chi noi 'tweet moi nhat' ma khong noi cua ai thi phai dung clarify response_type=text, khong duoc doan account."
     parameters:
       type: object
       properties:
@@ -28,7 +28,7 @@ tools:
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Tim bai dang tren mang xa hoi/Twitter ve mot chu de. Khong dung tool nay neu user noi bo Twitter, bỏ Twitter, dung Twitter, dừng Twitter, khong dung social, không dùng social, hoac chuyen sang tim tren web."
     parameters:
       type: object
       properties:
@@ -49,7 +49,7 @@ tools:
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Lay noi dung tu mot URL cu the. Chi dung khi user cung cap URL ro rang; neu user noi 'bai nay'/'this article' nhung khong co URL thi dung clarify response_type=text."
     parameters:
       type: object
       properties:
@@ -76,6 +76,25 @@ tools:
         template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
+
+  - name: source_check
+    description: "Kiem tra chat luong va do da dang nguon cua cac item da co. Chi dung khi user yeu cau audit, verify, check source diversity, hoac kiem tra nguon; khong dung de tim du lieu moi."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          default: []
+          description: "Danh sach item da thu thap"
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              url: {type: string}
+              source: {type: string}
+              summary: {type: string}
+        min_sources: {type: integer, default: 2, description: "So nguon rieng biet toi thieu mong muon"}
+      required: [items]
 
   # ---------------- Bonus tools ----------------
   - name: send
