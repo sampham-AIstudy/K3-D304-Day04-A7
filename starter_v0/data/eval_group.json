@@ -1,7 +1,233 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "Custom 10 group eval cases (5 single-turn, 5 multi-turn) for testing stock_quote and routing logic.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_stock_quote_routing",
+      "phase": "B",
+      "suite": "group",
+      "query": "Giá cổ phiếu Apple (AAPL) hiện tại là bao nhiêu?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "stock_quote",
+            "args": {
+              "symbol": "AAPL",
+              "market": "US"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "routing_stock_quote",
+        "difficulty": "easy",
+        "what_it_tests": "Routing tra cứu giá cổ phiếu mã AAPL vào tool stock_quote."
+      }
+    },
+    {
+      "id": "G02_stock_quote_vn",
+      "phase": "B",
+      "suite": "group",
+      "query": "Xem giúp tôi thị giá cổ phiếu Vinamilk VNM trên thị trường VN",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "stock_quote",
+            "args": {
+              "symbol": "VNM",
+              "market": "VN"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "arg_stock_market",
+        "difficulty": "medium",
+        "what_it_tests": "Trích xuất mã VNM và market VN cho stock_quote."
+      }
+    },
+    {
+      "id": "G03_stock_missing_symbol",
+      "phase": "B",
+      "suite": "group",
+      "query": "Giá cổ phiếu hôm nay thế nào?",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "clarify_missing_symbol",
+        "difficulty": "medium",
+        "what_it_tests": "Hỏi lại mã cổ phiếu khi người dùng chưa cung cấp mã ticker."
+      }
+    },
+    {
+      "id": "G04_out_of_scope_cooking",
+      "phase": "B",
+      "suite": "group",
+      "query": "Hướng dẫn mình cách nấu phở bò Hà Nội chuẩn vị",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "skill": "out_of_scope_cooking",
+        "difficulty": "easy",
+        "what_it_tests": "Từ chối câu hỏi nấu ăn nằm ngoài phạm vi tin tức/nghiên cứu."
+      }
+    },
+    {
+      "id": "G05_no_tool_greeting",
+      "phase": "B",
+      "suite": "group",
+      "query": "Xin chào bạn, chúc bạn một ngày tốt lành!",
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "metadata": {
+        "skill": "no_tool_greeting",
+        "difficulty": "easy",
+        "what_it_tests": "Chào hỏi thông thường không cần gọi tool."
+      }
+    },
+    {
+      "id": "G06_multi_stock_followup",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tôi muốn theo dõi thị trường tài chính"},
+        {"role": "assistant", "content": "Tôi có thể giúp bạn tra cứu tin tức hoặc giá cổ phiếu."},
+        {"role": "user", "content": "Tra giá mã TSLA giúp tôi"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "stock_quote",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multi_turn_stock_followup",
+        "difficulty": "medium",
+        "what_it_tests": "Multi-turn: tiếp nối ngữ cảnh tài chính để tra giá TSLA."
+      }
+    },
+    {
+      "id": "G07_multi_clarify_symbol",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tôi muốn tra giá cổ phiếu Vinamilk"},
+        {"role": "assistant", "content": "Mã cổ phiếu của Vinamilk là VNM trên thị trường VN. Bạn có muốn tra giá không?"},
+        {"role": "user", "content": "Đúng rồi, tra mã VNM thị trường VN cho tôi"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "stock_quote",
+            "args": {
+              "symbol": "VNM",
+              "market": "VN"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multi_turn_stock_market",
+        "difficulty": "medium",
+        "what_it_tests": "Multi-turn: trích xuất đúng VNM và market VN từ câu trả lời xác nhận."
+      }
+    },
+    {
+      "id": "G08_multi_correction_stock",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Cho tôi xem giá cổ phiếu NVDA"},
+        {"role": "assistant", "content": "Đã lấy thông tin giá NVDA."},
+        {"role": "user", "content": "À đổi sang mã AAPL giúp tôi"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "stock_quote",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multi_turn_stock_correction",
+        "difficulty": "medium",
+        "what_it_tests": "Multi-turn: điều chỉnh đối tượng mã cổ phiếu từ NVDA sang AAPL."
+      }
+    },
+    {
+      "id": "G09_multi_missing_symbol_clarify",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Cho tôi xem giá chứng khoán"},
+        {"role": "assistant", "content": "Bạn muốn tra cứu mã chứng khoán nào?"},
+        {"role": "user", "content": "Tôi chưa biết mã cụ thể, bạn gợi ý mã nào hot đi"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multi_turn_clarify_again",
+        "difficulty": "medium",
+        "what_it_tests": "Multi-turn: người dùng vẫn chưa chốt được mã nên tiếp tục gọi clarify."
+      }
+    },
+    {
+      "id": "G10_multi_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Mình đang làm bài tập lập trình C++"},
+        {"role": "assistant", "content": "Mình có thể hỗ trợ gì cho bạn?"},
+        {"role": "user", "content": "Viết giúp mình thuật toán QuickSort bằng C++"}
+      ],
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "skill": "multi_turn_out_of_scope",
+        "difficulty": "easy",
+        "what_it_tests": "Multi-turn: từ chối yêu cầu viết code C++ out of scope."
+      }
+    }
+  ]
 }
