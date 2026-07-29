@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -264,13 +265,21 @@ def main() -> None:
     parser.add_argument("--phase", choices=["B"], default="B")
     parser.add_argument("--suite", choices=["base", "group", "cross", "extension"], default="base", help="Run label saved to JSON; does not filter --eval-cases.")
     parser.add_argument("--version", required=True)
-    parser.add_argument("--provider", choices=["openai", "openrouter", "anthropic", "gemini"], required=True)
+    parser.add_argument("--provider", choices=["openai", "openrouter", "anthropic", "gemini", "xai"], required=True)
     parser.add_argument("--model", default=None)
     parser.add_argument("--system-prompt", type=Path, default=ARTIFACTS_DIR / "system_prompt.md")
     parser.add_argument("--tools", type=Path, default=ARTIFACTS_DIR / "tools.yaml")
     parser.add_argument("--eval-cases", type=Path, default=DATA_DIR / "eval_base.json")
     parser.add_argument("--runs-dir", type=Path, default=ROOT / "runs")
+    parser.add_argument(
+        "--request-delay-seconds",
+        type=float,
+        default=0.0,
+        help="Wait before every eval case to stay within provider request-per-minute limits.",
+    )
     args = parser.parse_args()
+    if args.request_delay_seconds < 0:
+        parser.error("--request-delay-seconds must be zero or greater")
 
     system_prompt = args.system_prompt.read_text(encoding="utf-8")
     artifact_version = build_artifact_version(args.version, args.system_prompt, args.tools)
@@ -287,6 +296,9 @@ def main() -> None:
 
     results: list[dict[str, Any]] = []
     for case in cases:
+        if args.request_delay_seconds:
+            print(f"Waiting {args.request_delay_seconds:g}s for provider rate limit...", flush=True)
+            time.sleep(args.request_delay_seconds)
         print(f"Running {case['id']}...", flush=True)
         agent = ResearchAgent(provider, system_prompt=system_prompt, tools=openai_tools, model=args.model)
         try:
@@ -342,6 +354,7 @@ def main() -> None:
         "suite": args.suite,
         "provider": args.provider,
         "model": selected_model,
+        "request_delay_seconds": args.request_delay_seconds,
         "system_prompt": str(args.system_prompt),
         "tools": str(args.tools),
         "eval_cases": str(args.eval_cases),

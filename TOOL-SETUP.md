@@ -46,9 +46,19 @@ Hoặc chọn một provider khác:
 OPENAI_API_KEY=...
 ANTHROPIC_API_KEY=...
 GEMINI_API_KEY=...
+XAI_API_KEY=...
 ```
 
 Nếu chọn provider khác, thay `--provider openrouter` bằng provider đó trong **tất cả** lệnh `preflight_provider.py`, `run_eval.py` và `chat.py`.
+
+xAI/Grok dùng endpoint OpenAI-compatible. Starter đã có provider `xai` với base
+URL mặc định `https://api.x.ai/v1` và model mặc định `grok-4.5`. Chỉ khi cần
+override endpoint mới thêm `XAI_BASE_URL` vào `.env`:
+
+```bash
+XAI_API_KEY=...
+# XAI_BASE_URL=https://api.x.ai/v1
+```
 
 Preflight:
 
@@ -56,7 +66,30 @@ Preflight:
 python scripts/preflight_provider.py --provider openrouter
 ```
 
+Với xAI/Grok:
+
+```bash
+python scripts/preflight_provider.py --provider xai
+```
+
 Preflight chỉ kiểm tra model provider có trả structured tool call. Nó không kiểm tra Tavily, Firecrawl, RapidAPI, arXiv hoặc Telegram; dùng các smoke test bên dưới cho từng tool API.
+
+Nếu Gemini báo quota free tier là 5 request/phút, không chạy eval liên tục. Đợi
+ít nhất 60 giây sau preflight/run cũ, rồi dùng khoảng nghỉ 13 giây trước mỗi case:
+
+```bash
+python run_eval.py --provider gemini --request-delay-seconds 13 --version v0 --suite base --eval-cases data/eval_base.json
+```
+
+Run JSON sẽ lưu `request_delay_seconds` để làm bằng chứng cấu hình. Nâng quota là
+một lựa chọn khác; không giảm delay nếu vẫn còn lỗi `429 RESOURCE_EXHAUSTED`.
+
+Delay chỉ xử lý giới hạn request/phút. Nếu lỗi ghi
+`GenerateRequestsPerDayPerProjectPerModel-FreeTier` thì project đã hết quota
+ngày; chờ thêm vài giây hoặc tăng delay không giải quyết được. Base eval cần 20
+request, chưa tính preflight, `v1`-`v3`, group eval và chat. Khi quota ngày chỉ là
+20, cần bật billing/nâng quota, chọn model có quota phù hợp trong cùng provider,
+hoặc chuyển sang provider khác có đủ quota trước khi tiếp tục.
 
 ## 3. Gate matrix
 

@@ -139,6 +139,9 @@ python scripts/preflight_provider.py --provider openrouter
 
 Không ghi đè `.env` đã có. Nếu dùng provider khác, thay `openrouter` trong mọi command; xem lệnh Windows và quicktest chi tiết trong [TOOL-SETUP.md](TOOL-SETUP.md).
 
+Với xAI/Grok, điền `XAI_API_KEY` trong `.env` rồi dùng `--provider xai`.
+Provider này mặc định gọi `https://api.x.ai/v1` với model `grok-4.5`.
+
 ## Step 1 — Run baseline
 
 Run the fixed base eval as `v0`:
